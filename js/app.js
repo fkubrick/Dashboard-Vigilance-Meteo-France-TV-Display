@@ -569,15 +569,29 @@ class WeatherApp {
             <div class="error-message">
                 <div class="error-title">Erreur de chargement</div>
                 <div class="error-details">
-                    ${message}<br>
-                    Heure: ${new Date().toLocaleString('fr-FR')}<br>
-                    URL: ${window.location.href}<br>
+                    <span id="error-message-text"></span><br>
+                    Heure: <span id="error-time-text"></span><br>
+                    URL: <span id="error-url-text"></span><br>
                 </div>
                 <div class="error-retry">
                     Nouvelle tentative dans quelques minutes...
                 </div>
             </div>
         `;
+
+        const messageEl = document.getElementById('error-message-text');
+        const timeEl = document.getElementById('error-time-text');
+        const urlEl = document.getElementById('error-url-text');
+
+        if (messageEl) {
+            messageEl.textContent = String(message);
+        }
+        if (timeEl) {
+            timeEl.textContent = new Date().toLocaleString('fr-FR');
+        }
+        if (urlEl) {
+            urlEl.textContent = window.location.href;
+        }
 
         // Tentative de récupération après 30 secondes
         setTimeout(() => {
