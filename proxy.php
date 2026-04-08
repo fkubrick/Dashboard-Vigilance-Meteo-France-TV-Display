@@ -1,6 +1,6 @@
 <?php
-// Activer l'affichage des erreurs pour le debug
-ini_set('display_errors', 1);
+// Ne pas afficher les erreurs dans le body (corromprait les réponses JSON/image)
+ini_set('display_errors', 0);
 error_reporting(E_ALL);
 
 // Log function

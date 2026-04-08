@@ -168,6 +168,13 @@ class WeatherApp {
                 // Parse des données JSON avec vérification
                 let vigilanceData;
                 try {
+                    if (!vigilanceText || vigilanceText.trim() === '') {
+                        throw new Error('Réponse vide du serveur');
+                    }
+                    if (!vigilanceText.trim().startsWith('{') && !vigilanceText.trim().startsWith('[')) {
+                        console.error('Contenu reçu (non-JSON):', vigilanceText.substring(0, 500));
+                        throw new SyntaxError('La réponse ne commence pas par un objet JSON');
+                    }
                     vigilanceData = JSON.parse(vigilanceText);
                     if (!vigilanceData.product || !vigilanceData.product.periods) {
                         throw new Error('Structure de données de vigilance invalide');
